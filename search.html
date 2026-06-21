@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BookStep - 도서 검색 및 필터링</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Inter:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans+KR:wght@100..900&family=Source+Serif+4:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Custom scrollbar for a cleaner academic look */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fbf9f8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bfcaba;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #707a6c;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f5f3f3",
+                        "primary": "#0d631b",
+                        "secondary-fixed-dim": "#c6c7c3",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#1a1c1a",
+                        "on-tertiary-container": "#c8ffbf",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#91d78a",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#002203",
+                        "secondary": "#5d5f5c",
+                        "surface-container-high": "#eae8e7",
+                        "on-secondary-fixed-variant": "#454745",
+                        "on-tertiary-fixed-variant": "#0c5216",
+                        "primary-fixed-dim": "#88d982",
+                        "inverse-on-surface": "#f2f0f0",
+                        "on-primary-fixed-variant": "#005312",
+                        "on-surface": "#1b1c1c",
+                        "surface-tint": "#1b6d24",
+                        "inverse-primary": "#88d982",
+                        "primary-fixed": "#a3f69c",
+                        "on-primary-container": "#cbffc2",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#acf4a4",
+                        "on-primary-fixed": "#002204",
+                        "on-background": "#1b1c1c",
+                        "secondary-container": "#e2e3df",
+                        "surface": "#fbf9f8",
+                        "inverse-surface": "#303030",
+                        "secondary-fixed": "#e2e3df",
+                        "on-surface-variant": "#40493d",
+                        "surface-container": "#f0eded",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#1f6223",
+                        "primary-container": "#2e7d32",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e4e2e1",
+                        "surface-bright": "#fbf9f8",
+                        "tertiary-container": "#3a7b39",
+                        "surface-container-highest": "#e4e2e1",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#636562",
+                        "outline-variant": "#bfcaba",
+                        "outline": "#707a6c",
+                        "background": "#fbf9f8",
+                        "surface-dim": "#dcd9d9",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "unit": "4px",
+                        "max-width": "1280px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Noto Sans KR"],
+                        "headline-md": ["\"Source Serif 4\""],
+                        "headline-lg": ["\"Source Serif 4\""],
+                        "body-lg": ["Noto Sans KR"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-lg": ["40px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "32px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky bg-surface border-b border-outline-variant z-50">
+<div class="flex justify-between items-center h-16 px-margin-desktop max-w-max-width mx-auto">
+<div class="flex items-center gap-gutter">
+<span class="font-headline-md text-headline-md font-bold text-primary">BookStep</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-body-md" href="home.html">홈</a>
+<a class="text-primary border-b-2 border-primary font-bold pb-1 font-body-md" href="search.html">탐색</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-body-md" href="mypage.html">마이페이지</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-b border-outline focus:border-primary outline-none transition-all w-64 text-sm" placeholder="도서명, 저자, ISBN 검색" type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<a class="p-2 text-on-surface-variant hover:bg-secondary-container rounded-full transition-colors" href="login.html" title="로그인 / 회원가입">
+<span class="material-symbols-outlined">account_circle</span>
+</a>
+</div>
+</div>
+</div>
+</header>
+<div class="flex max-w-max-width mx-auto min-h-screen">
+<!-- SideNavBar (Desktop Only for Layout focus) -->
+<aside class="hidden lg:flex flex-col p-6 gap-gutter w-64 bg-surface-container-low border-r border-outline-variant sticky top-16 h-[calc(100vh-64px)]">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">안녕하세요!</p>
+<p class="text-[12px] text-on-surface-variant">오늘도 즐거운 독서 되세요</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-primary font-bold bg-secondary-container rounded-lg transition-all translate-x-1" href="mypage.html">
+<span class="material-symbols-outlined">library_books</span>
+<span class="font-label-md text-label-md">내 서재</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary-container rounded-lg transition-all" href="home.html">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="font-label-md text-label-md">추천 도서</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary-container rounded-lg transition-all" href="search.html">
+<span class="material-symbols-outlined">new_releases</span>
+<span class="font-label-md text-label-md">신간 안내</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant flex flex-col gap-1">
+<button class="w-full py-3 bg-primary text-on-primary rounded-lg font-bold text-sm mb-4 hover:opacity-90 transition-opacity">
+                    책 대여하기
+                </button>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-secondary-container rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">설정</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-secondary-container rounded-lg transition-all" href="login.html">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">로그아웃</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 p-6 md:p-margin-desktop overflow-x-hidden">
+<!-- Header Section -->
+<div class="mb-10">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">도서 검색</h1>
+<p class="text-on-surface-variant font-body-md max-w-2xl">
+                    제목·저자·장르로 검색하고, 인기순·최신순으로 정렬해 보세요. 다음에 읽을 책을 빠르게 찾을 수 있어요.
+                </p>
+</div>
+<!-- Search & Filter Controls -->
+<section class="bg-surface-container-lowest p-6 border border-outline-variant rounded-lg mb-8">
+<div class="flex flex-col md:flex-row gap-6 items-end">
+<div class="flex-1 w-full">
+<label class="block font-label-md text-label-md text-primary mb-2">키워드 검색</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-white border border-outline-variant rounded-lg focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all font-body-md" placeholder="찾고 계신 도서 제목이나 저자를 입력하세요..." type="text"/>
+</div>
+</div>
+<div class="w-full md:w-48">
+<label class="block font-label-md text-label-md text-primary mb-2">정렬 기준</label>
+<select class="w-full px-4 py-3 bg-white border border-outline-variant rounded-lg focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all font-body-md appearance-none cursor-pointer">
+<option>인기순</option>
+<option>최신순</option>
+</select>
+</div>
+</div>
+<div class="mt-6">
+<label class="block font-label-md text-label-md text-primary mb-3">장르 필터</label>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-1.5 rounded-full bg-primary text-on-primary text-sm font-medium border border-primary transition-all">전체</button>
+<button class="px-4 py-1.5 rounded-full bg-white text-on-surface-variant text-sm font-medium border border-outline-variant hover:border-primary hover:text-primary transition-all">소설/문학</button>
+<button class="px-4 py-1.5 rounded-full bg-white text-on-surface-variant text-sm font-medium border border-outline-variant hover:border-primary hover:text-primary transition-all">판타지/SF</button>
+<button class="px-4 py-1.5 rounded-full bg-white text-on-surface-variant text-sm font-medium border border-outline-variant hover:border-primary hover:text-primary transition-all">로맨스</button>
+<button class="px-4 py-1.5 rounded-full bg-white text-on-surface-variant text-sm font-medium border border-outline-variant hover:border-primary hover:text-primary transition-all">추리/스릴러</button>
+<button class="px-4 py-1.5 rounded-full bg-white text-on-surface-variant text-sm font-medium border border-outline-variant hover:border-primary hover:text-primary transition-all">에세이</button>
+<button class="px-4 py-1.5 rounded-full bg-white text-on-surface-variant text-sm font-medium border border-outline-variant hover:border-primary hover:text-primary transition-all">자기계발</button>
+<button class="px-4 py-1.5 rounded-full bg-white text-on-surface-variant text-sm font-medium border border-outline-variant hover:border-primary hover:text-primary transition-all">시/그림책</button>
+</div>
+</div>
+</section>
+<!-- Results Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
+<!-- Book Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-4 group hover:border-primary transition-all duration-300">
+<div class="flex gap-4">
+<div class="w-32 h-48 flex-shrink-0 relative overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" data-alt="A clean, minimalist book cover for a historical non-fiction book entitled 'The Echoes of Time'. The design features a deep forest green spine with elegant serif gold typography against a cream background. The lighting is soft and studio-quality, emphasizing the high-quality paper texture and scholarly aesthetic of a modern library catalog." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSyZT1sJudl9dLBvEZ2Q_mlbpFEC36_ZUSPvZ9vF5dy7xkMxGdleoP3_5B97wvkDmLecmzKuBOXh39PhawhD4UlyAlR4zdDv9IytdYCc4FKP6rD0mfKDDs1IDxqfvKPbJ7RZPcPDPpHCMxr1Hf-Qx-v5iJC8M3q61-SZ9iCpW14Jk4-UTLJRV7NZeCYAiqWQvIRg5__Jk64hRYt4_ZL-rxn7Db_LNGdk2ijv4GZuza6MOI2g2mE433cJl830viC0fanBI9UskyPnN7"/>
+</div>
+<div class="flex flex-col flex-1">
+<div class="mb-auto">
+<div class="flex justify-between items-start">
+<span class="bg-[#e8f5e9] text-[#1b5e20] text-[10px] font-bold px-2 py-0.5 rounded tracking-wider">소설/문학</span>
+<span class="material-symbols-outlined text-outline text-lg cursor-pointer hover:text-primary transition-colors">bookmark</span>
+</div>
+<h3 class="font-headline-md text-lg leading-tight text-on-surface mt-2 mb-1">구덩이</h3>
+<p class="text-xs text-on-surface-variant italic">루이스 새커</p>
+</div>
+<div class="mt-4">
+<div class="flex items-center gap-1.5 mb-3">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-xs font-bold text-primary">대출 가능</span>
+</div>
+<a class="block text-center w-full py-2 bg-primary text-on-primary text-xs font-bold uppercase tracking-widest hover:opacity-90 transition-opacity" href="detail.html">지금 대여</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Book Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-4 group hover:border-primary transition-all duration-300">
+<div class="flex gap-4">
+<div class="w-32 h-48 flex-shrink-0 relative overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" data-alt="A modern book cover for a scientific publication titled 'Quantum Horizons'. The design is minimalist with a sharp geometric pattern in shades of deep green and silver. The lighting is cool-toned and professional, suggesting a futuristic yet academic feel. The book is presented at a slight angle to show its thickness and matte finish." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKOG8FYkGAMAMggTcGTUkBF7-C7h4K0mnlauBHNeL5mSSH-fPPTpaJTTf40iRpk5kor54_pCJVC1073mMefRhZGI_rTlbkm3xWebz7SgFwzMarwn0fQ2lbp7gbEnu3CaOKbqSRPXKmbGUbVPBns_BaN4htyUAewOsk-obHPF3QRGPqKWtAsb6UtyxsXjMgZabQ9cRSXsJxfzOgzpcdrAMHzU0ZJT5rGKA2GF3a_cN-BCXu3uHj9zzqHAV7SAg94pipB2yrWtmz_pMC"/>
+</div>
+<div class="flex flex-col flex-1">
+<div class="mb-auto">
+<div class="flex justify-between items-start">
+<span class="bg-[#e8f5e9] text-[#1b5e20] text-[10px] font-bold px-2 py-0.5 rounded tracking-wider">판타지/SF</span>
+<span class="material-symbols-outlined text-outline text-lg cursor-pointer hover:text-primary transition-colors">bookmark</span>
+</div>
+<h3 class="font-headline-md text-lg leading-tight text-on-surface mt-2 mb-1">기억 전달자</h3>
+<p class="text-xs text-on-surface-variant italic">로이스 라우리</p>
+</div>
+<div class="mt-4">
+<div class="flex items-center gap-1.5 mb-3">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-xs font-bold text-error">예약중</span>
+</div>
+<a class="block text-center w-full py-2 bg-white border border-primary text-primary text-xs font-bold uppercase tracking-widest hover:bg-secondary-container transition-colors" href="detail.html">예약 신청</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Book Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-4 group hover:border-primary transition-all duration-300">
+<div class="flex gap-4">
+<div class="w-32 h-48 flex-shrink-0 relative overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" data-alt="A literary fiction book cover titled 'The Silent Garden'. It features an abstract illustration of a serene garden using minimalist line art and a single forest green accent. The background is a crisp off-white paper texture. The lighting is diffused and natural, evoking a calm and thoughtful mood suitable for high-end literature." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsdGix1AO-iUWdNVNIVyLahFaLP_WLjMS0PWCbav_4eRx7Yhd3jQ0l9ScQ0qnzjVoaVRnQI96-As7xKNoueEM-GFXeRdnav-wsDfxYZ0IO5GB_5nm55R-bozX1WQmt05-vGO12RJKjOqhhU4SJczjl7fvHzhTdFZTBlmxOQhjpXPGvHQF5Ev3CUpmanMaJ5vhV0Ep2XcBvWe6DL5EI10LJtlIg9DiFdEgsVXk49iz83X8f8-uGWH7hnH3GfGUCBJYvNY3neRQJiWDI"/>
+</div>
+<div class="flex flex-col flex-1">
+<div class="mb-auto">
+<div class="flex justify-between items-start">
+<span class="bg-[#e8f5e9] text-[#1b5e20] text-[10px] font-bold px-2 py-0.5 rounded tracking-wider">소설/문학</span>
+<span class="material-symbols-outlined text-outline text-lg cursor-pointer hover:text-primary transition-colors">bookmark</span>
+</div>
+<h3 class="font-headline-md text-lg leading-tight text-on-surface mt-2 mb-1">여름을 한 입 베어 물었더니</h3>
+<p class="text-xs text-on-surface-variant italic">이꽃님</p>
+</div>
+<div class="mt-4">
+<div class="flex items-center gap-1.5 mb-3">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-xs font-bold text-primary">대출 가능</span>
+</div>
+<a class="block text-center w-full py-2 bg-primary text-on-primary text-xs font-bold uppercase tracking-widest hover:opacity-90 transition-opacity" href="detail.html">지금 대여</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Book Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-4 group hover:border-primary transition-all duration-300">
+<div class="flex gap-4">
+<div class="w-32 h-48 flex-shrink-0 relative overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" data-alt="A graphic novel cover with dynamic, clean line art. The title 'Digital Shadows' is written in a bold, custom sans-serif font. The color palette is restricted to academic green, grey, and white. The lighting is high-key and modern, emphasizing the sophisticated illustration style of a prestige graphic novel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI6M-Wj2PJgFBN0yhqQvr7_AGGUznkLOw40JzdXe7RJI4zzoGgwP98Yr3n4i9CsVqScL9Cn70eYxqOOzr3shP7YjGGFWQWXnpw4mzxC_xvxbAE9dpV8kbwcVlc3-mfRWCUVYRHPoRTwGj2pU-fFKiqTu5Jm9LuEmNi4BgltJenBc_ceisug4gVimdQKTOUMuK5rgO0SFfoVz6rU3Oq2GZ1REnuanfBnrkVVmzlxHAvuDbFhDcLReamHcxQoR96w4GSr8oDnY3wMXoM"/>
+</div>
+<div class="flex flex-col flex-1">
+<div class="mb-auto">
+<div class="flex justify-between items-start">
+<span class="bg-[#e8f5e9] text-[#1b5e20] text-[10px] font-bold px-2 py-0.5 rounded tracking-wider">소설/문학</span>
+<span class="material-symbols-outlined text-outline text-lg cursor-pointer hover:text-primary transition-colors">bookmark</span>
+</div>
+<h3 class="font-headline-md text-lg leading-tight text-on-surface mt-2 mb-1">긴긴밤</h3>
+<p class="text-xs text-on-surface-variant italic">루리</p>
+</div>
+<div class="mt-4">
+<div class="flex items-center gap-1.5 mb-3">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-xs font-bold text-primary">대출 가능</span>
+</div>
+<a class="block text-center w-full py-2 bg-primary text-on-primary text-xs font-bold uppercase tracking-widest hover:opacity-90 transition-opacity" href="detail.html">지금 대여</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Book Card 5 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-4 group hover:border-primary transition-all duration-300">
+<div class="flex gap-4">
+<div class="w-32 h-48 flex-shrink-0 relative overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" data-alt="A classic philosophy book titled 'The Nature of Logic'. The cover is highly minimalist with a single perfectly rendered 3D sphere in the center. The background is a warm ivory. Typography is a classic, spaced-out serif. The entire image has a high-end, scholarly look with sharp focus and professional lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfuDpyLa8tNJzu78HAP0mp71lAsCwBo_TQO_a8fX4q0yNtqp3ZSM3Xs9HYWwPLFqQRRXZR5Ta_YERZ4SL84awXiUJYuXkJAk51jJICunC_LBcxyZ3CT-hV9_2IAVxHXeYfJam6jmbOKaRvC6d6nGlzyxaX__PsKDzDNerRZu7XPLvv_-iL1gTH4ZaEWOtV7oH0GivfRfG4ZTOLXGclzjxrbdD5uzTwSsBNsbDsJQR_UkfhsFU74rLfxgtxjUiUsHzAqJAApOhDtDgY"/>
+</div>
+<div class="flex flex-col flex-1">
+<div class="mb-auto">
+<div class="flex justify-between items-start">
+<span class="bg-[#e8f5e9] text-[#1b5e20] text-[10px] font-bold px-2 py-0.5 rounded tracking-wider">소설/문학</span>
+<span class="material-symbols-outlined text-outline text-lg cursor-pointer hover:text-primary transition-colors">bookmark</span>
+</div>
+<h3 class="font-headline-md text-lg leading-tight text-on-surface mt-2 mb-1">나미야 잡화점의 기적</h3>
+<p class="text-xs text-on-surface-variant italic">히가시노 게이고</p>
+</div>
+<div class="mt-4">
+<div class="flex items-center gap-1.5 mb-3">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-xs font-bold text-error">예약중</span>
+</div>
+<a class="block text-center w-full py-2 bg-white border border-primary text-primary text-xs font-bold uppercase tracking-widest hover:bg-secondary-container transition-colors" href="detail.html">예약 신청</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Book Card 6 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-4 group hover:border-primary transition-all duration-300">
+<div class="flex gap-4">
+<div class="w-32 h-48 flex-shrink-0 relative overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" data-alt="A non-fiction book cover entitled 'Sustainable Architecture'. It features a breathtaking photo of a modern building integrated with lush greenery. The lighting is warm golden hour sunlight. The book cover uses clean white margins and bold green typography, fitting perfectly into the academic and environmental theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaEeikQIBZeAcFixpgD6SZYw2y7g8KhLiyNFbyOo-4qBV9elPEysxisJ45mhZTWLZKIYP0h8R-YepBbD0PD19wZTVwebwI4Jpk1ytu_RktpPWoslnr8ksPP58IgWE8VOUKoZ1YNvXhwd29RgVxdwQQaOeWAnp5EpqcdrKre-6eJNRIxoJk13y4XWYBeKSw9OFM2SwNfe10_ZzgajYdUA8Eto2HR8k-eXRIYMdJu0ooSo4zEdy4LdriNMCsNMknE1E0QJWRasN-uTCA"/>
+</div>
+<div class="flex flex-col flex-1">
+<div class="mb-auto">
+<div class="flex justify-between items-start">
+<span class="bg-[#e8f5e9] text-[#1b5e20] text-[10px] font-bold px-2 py-0.5 rounded tracking-wider">에세이</span>
+<span class="material-symbols-outlined text-outline text-lg cursor-pointer hover:text-primary transition-colors">bookmark</span>
+</div>
+<h3 class="font-headline-md text-lg leading-tight text-on-surface mt-2 mb-1">하마터면 열심히 살 뻔했다</h3>
+<p class="text-xs text-on-surface-variant italic">하완</p>
+</div>
+<div class="mt-4">
+<div class="flex items-center gap-1.5 mb-3">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-xs font-bold text-primary">대출 가능</span>
+</div>
+<a class="block text-center w-full py-2 bg-primary text-on-primary text-xs font-bold uppercase tracking-widest hover:opacity-90 transition-opacity" href="detail.html">지금 대여</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-16 flex justify-center items-center gap-4">
+<button class="p-2 border border-outline-variant rounded hover:bg-secondary-container transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center bg-primary text-on-primary font-bold rounded">1</button>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-secondary-container rounded transition-all">2</button>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-secondary-container rounded transition-all">3</button>
+<span class="mx-1 text-outline">...</span>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-secondary-container rounded transition-all">12</button>
+</div>
+<button class="p-2 border border-outline-variant rounded hover:bg-secondary-container transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom NavBar -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 bg-surface border-t border-outline-variant flex justify-around items-center h-16 px-4 z-50">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="home.html">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">홈</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="search.html">
+<span class="material-symbols-outlined filled-icon">search</span>
+<span class="text-[10px] font-bold">탐색</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="mypage.html">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">마이페이지</span>
+</a>
+</div>
+<script>
+        // Simple Micro-interaction: Active state for genre chips
+        document.querySelectorAll('.flex.flex-wrap.gap-2 button').forEach(button => {
+            button.addEventListener('click', () => {
+                // Reset all buttons
+                document.querySelectorAll('.flex.flex-wrap.gap-2 button').forEach(btn => {
+                    btn.classList.remove('bg-primary', 'text-on-primary');
+                    btn.classList.add('bg-white', 'text-on-surface-variant', 'border-outline-variant');
+                });
+                // Set active button
+                button.classList.add('bg-primary', 'text-on-primary');
+                button.classList.remove('bg-white', 'text-on-surface-variant', 'border-outline-variant');
+            });
+        });
+
+        // Search interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        if (searchInput) {
+            searchInput.addEventListener('focus', () => {
+                searchInput.parentElement.classList.add('scale-[1.01]');
+            });
+            searchInput.addEventListener('blur', () => {
+                searchInput.parentElement.classList.remove('scale-[1.01]');
+            });
+        }
+    </script>
+</body></html>

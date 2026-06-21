@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BookStep</title>
+<script>
+  // PRD 사용자 흐름의 시작점: 로그인 상태면 메인, 아니면 로그인/회원가입으로 이동
+  (function () {
+    var user = null;
+    try { user = JSON.parse(localStorage.getItem('bookstep_user')); } catch (e) {}
+    var dest = (user && user.loggedIn)
+      ? 'home.html'
+      : 'login.html';
+    location.replace(dest);
+  })();
+</script>
+</head>
+<body>
+<p style="font-family: sans-serif; text-align: center; margin-top: 40vh;">
+  BookStep으로 이동 중…
+  <a href="login.html">계속</a>
+</p>
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>마이페이지 (북마크·기록) - BookStep</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fbf9f8;
+            -webkit-font-smoothing: antialiased;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #e0e0db;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-low": "#f5f3f3",
+                      "primary": "#0d631b",
+                      "secondary-fixed-dim": "#c6c7c3",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed": "#1a1c1a",
+                      "on-tertiary-container": "#c8ffbf",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed-dim": "#91d78a",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed": "#002203",
+                      "secondary": "#5d5f5c",
+                      "surface-container-high": "#eae8e7",
+                      "on-secondary-fixed-variant": "#454745",
+                      "on-tertiary-fixed-variant": "#0c5216",
+                      "primary-fixed-dim": "#88d982",
+                      "inverse-on-surface": "#f2f0f0",
+                      "on-primary-fixed-variant": "#005312",
+                      "on-surface": "#1b1c1c",
+                      "surface-tint": "#1b6d24",
+                      "inverse-primary": "#88d982",
+                      "primary-fixed": "#a3f69c",
+                      "on-primary-container": "#cbffc2",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#acf4a4",
+                      "on-primary-fixed": "#002204",
+                      "on-background": "#1b1c1c",
+                      "secondary-container": "#e2e3df",
+                      "surface": "#fbf9f8",
+                      "inverse-surface": "#303030",
+                      "secondary-fixed": "#e2e3df",
+                      "on-surface-variant": "#40493d",
+                      "surface-container": "#f0eded",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary": "#1f6223",
+                      "primary-container": "#2e7d32",
+                      "on-primary": "#ffffff",
+                      "surface-variant": "#e4e2e1",
+                      "surface-bright": "#fbf9f8",
+                      "tertiary-container": "#3a7b39",
+                      "surface-container-highest": "#e4e2e1",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-container": "#636562",
+                      "outline-variant": "#bfcaba",
+                      "outline": "#707a6c",
+                      "background": "#fbf9f8",
+                      "surface-dim": "#dcd9d9",
+                      "error-container": "#ffdad6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-mobile": "20px",
+                      "unit": "4px",
+                      "max-width": "1280px",
+                      "margin-desktop": "64px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "body-md": ["Noto Sans KR"],
+                      "headline-md": ["\"Source Serif 4\""],
+                      "headline-lg-mobile": ["\"Source Serif 4\""],
+                      "headline-lg": ["\"Source Serif 4\""],
+                      "body-lg": ["Noto Sans KR"],
+                      "label-md": ["Inter"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "headline-lg": ["40px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "32px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline z-50">
+<div class="flex justify-between items-center h-16 px-margin-desktop max-w-max-width mx-auto">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim cursor-pointer">BookStep</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary transition-colors" href="home.html">홈</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary transition-colors" href="search.html">탐색</a>
+<a class="text-primary dark:text-primary-fixed-dim border-b-2 border-primary font-bold pb-1" href="mypage.html">마이페이지</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:block relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-1 bg-surface-container-low border-none rounded-full text-label-md focus:ring-2 focus:ring-primary w-64" placeholder="도서 검색" type="text"/>
+</div>
+<a class="material-symbols-outlined text-primary cursor-pointer" href="login.html" title="로그인 / 회원가입">account_circle</a>
+</div>
+</div>
+</header>
+<main class="max-w-max-width mx-auto px-margin-desktop py-12">
+<div class="mb-10">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">마이페이지</h1>
+<p class="text-on-surface-variant mt-2">북마크와 독서 기록을 한눈에 확인하세요.</p>
+</div>
+<div class="bento-grid">
+<!-- User Profile Summary (Bento 4 Cols) -->
+<section class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+<div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-primary p-1">
+<img class="w-full h-full object-cover rounded-full" data-alt="A professional and clean studio portrait of a young adult with a friendly expression, set against a soft sage green background. The lighting is bright and airy, reflecting a modern light-mode design aesthetic. High-quality photographic style with shallow depth of field, emphasizing a scholar-like persona suitable for a premium reading application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQcXdYpopqKL02IggIdCmt3hnNiUuJ1K4--Pmib20hs2OibnSl567eUQQ3jJGjlDFNJwQNWWyVBI2qtvUS3_iEqXo1yObfCZwB8itC7AQjegncVzDULLHipnE5OAg0YdJa-pNDLMF5Cl7j6hW0dcI8RUKpY_pd95KHYeuqDa7b58sGdxrYh8We5dx_s6-orI6DdE66BMWGjv5XuauzgH-XR4h-9e6V77esG7ARmxCuUbotY8Ik9Gsi5fhflXS95u6J_uAX8QvHIbbb"/>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">김지우 님</h2>
+<p class="text-label-md text-on-surface-variant mb-6">소설과 판타지를 좋아하는 독서가</p>
+<div class="w-full flex gap-2">
+<a class="flex-1 text-center py-2.5 bg-primary text-on-primary rounded-lg font-bold text-label-md hover:opacity-90 transition-opacity" href="search.html">책 둘러보기</a>
+</div>
+</div>
+<div class="bg-primary text-on-primary p-8 rounded-xl border border-primary flex flex-col justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md mb-2">오늘의 문장</h3>
+<div class="border-l-4 border-on-primary pl-4 my-4 italic">
+                            "책은 얼어붙은 내면의 바다를 깨는 도끼여야 한다."
+                        </div>
+</div>
+<span class="text-label-md opacity-80 text-right">— 프란츠 카프카</span>
+</div>
+</section>
+<!-- Reading History & Bookmarks (Bento 8 Cols) -->
+<section class="col-span-12 lg:col-span-8 flex flex-col gap-8">
+<!-- 독서 기록 (In-progress) -->
+<div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">auto_stories</span>
+                            독서 기록
+                        </h3>
+<button class="text-primary font-bold text-label-md hover:underline">전체 보기</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Book Item -->
+<div class="flex gap-4 p-4 rounded-lg hover:bg-surface-container-low transition-colors group border border-transparent hover:border-outline-variant">
+<div class="w-24 h-36 flex-shrink-0 shadow-sm overflow-hidden rounded-sm">
+<img class="w-full h-full object-cover" data-alt="The elegant book cover for a classic literature novel, featuring minimalist botanical illustrations in deep forest green on a cream-colored parchment texture. The typography is a sophisticated serif font. The lighting is soft and natural, suggesting a quiet afternoon in a library. High-resolution graphic design for a premium book step application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIFBF0QABbAFS8-h-0CmwbNRmSO2o0F8YmkLZ-msdp9ukZY0DazdIcZM-SX0Emdi3VUdv_sz_nUPl6jd2JuTY1CiBgh5ZEmSiTXPM5gBByCEo6bUBWzUZZIvM0Q41d64ejzQ4CBZPU04lZZR5C2n0N9dvLoMRhbSHxTZb7tu-A2p7ppNFdbWj0loGRrzC_E8iDNrofVH9DSsJ-3Sa0TvQg2j2goSHvCj4epxtfJHZMRaYWusXFCCjWJHGh1n4US35BCJVLdjGLcBua"/>
+</div>
+<div class="flex flex-col justify-between py-1">
+<div>
+<h4 class="font-bold text-on-surface group-hover:text-primary transition-colors line-clamp-1">데미안</h4>
+<p class="text-label-md text-on-surface-variant">헤르만 헤세</p>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[12px] font-bold text-primary">
+<span>읽는 중</span>
+<span>72%</span>
+</div>
+<div class="w-full bg-secondary-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 72%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Book Item -->
+<div class="flex gap-4 p-4 rounded-lg hover:bg-surface-container-low transition-colors group border border-transparent hover:border-outline-variant">
+<div class="w-24 h-36 flex-shrink-0 shadow-sm overflow-hidden rounded-sm">
+<img class="w-full h-full object-cover" data-alt="Modern book cover for a science and technology essay collection, featuring a complex geometric line-art pattern in emerald green over a crisp white background. Professional, clean typography in a modern sans-serif font. The visual style is sleek and academic, perfect for a digital library interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaHdSXWDZwKjN2UYcGktGiL3SkWxUXcl76obm7LYOk-WHWzrNLmFjCBrj5fczcEQx-vr1cP_eV45um07B74ZqCfKUfrlCOmufiIgyD4yDCgzWsuuXy0x5m6uq3piBoWNqgRaZ1FS-t3Q-gUz4uzdTv9s6AxFjfMRAQNuqYbnObkEwdwozRHuT9x-QdMRauvJ5Fi4oJoDBzo5wI12COnSnLfX3edbdbzlnZSs6Kb4XKGb5jPq3s_zVc8B_BGkUpcefJBzuSzB1XE6oT"/>
+</div>
+<div class="flex flex-col justify-between py-1">
+<div>
+<h4 class="font-bold text-on-surface group-hover:text-primary transition-colors line-clamp-1">달러구트 꿈 백화점</h4>
+<p class="text-label-md text-on-surface-variant">이미예</p>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[12px] font-bold text-primary">
+<span>읽는 중</span>
+<span>35%</span>
+</div>
+<div class="w-full bg-secondary-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 35%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 나의 북마크 Collection -->
+<div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">bookmarks</span>
+                            나의 북마크
+                        </h3>
+</div>
+<div class="flex flex-wrap gap-3">
+<div class="px-4 py-2 bg-tertiary-container text-on-tertiary rounded-full text-label-md font-bold cursor-pointer hover:opacity-90 transition-opacity">감동 성장 소설 (12)</div>
+<div class="px-4 py-2 bg-secondary-container text-on-secondary-container rounded-full text-label-md font-bold cursor-pointer hover:bg-outline-variant transition-colors">판타지/SF 모음 (5)</div>
+<div class="px-4 py-2 bg-secondary-container text-on-secondary-container rounded-full text-label-md font-bold cursor-pointer hover:bg-outline-variant transition-colors">방학에 읽을 책 (8)</div>
+<div class="px-4 py-2 bg-secondary-container text-on-secondary-container rounded-full text-label-md font-bold cursor-pointer hover:bg-outline-variant transition-colors">힐링 에세이 (15)</div>
+<div class="px-4 py-2 border border-outline text-outline rounded-full text-label-md font-bold cursor-pointer hover:bg-surface-variant transition-colors">+ 폴더 추가</div>
+</div>
+<div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
+<div class="aspect-[3/4] rounded bg-surface-container overflow-hidden relative group cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="Scholarly book cover for a philosophy text, featuring muted earth tones with deep green accents and classical typography. The mood is serious and intellectual, designed for a focused academic audience. Detailed texture of old book cloth and sharp foil stamping details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBv2XfJxnhKM8CxzWej1fWExojPubDYUl6qsXl17-fRNjt1Zs1NpRah6r0MevvpfBJO2bjPU7uvVAZ9gAh_C8fpn7i5NFc0zTAxCDrAAg2zvFS3bLQDHMaVSefPxleA6y47RYEKQSLmUNT8W_81y2-IH6GiHR_fMywWIYJdsb0UNZHYI_fdosM5pBwhMcPpXYsl5Aeonq3-xdRDEpKIbQnP2Rt_oitjSK8I-p5zuDICrloumY7OghD9_5zaIdtykxLrnp3jQE8p3Xhz"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<span class="material-symbols-outlined text-white">open_in_new</span>
+</div>
+</div>
+<div class="aspect-[3/4] rounded bg-surface-container overflow-hidden relative group cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="Cover of a history book showing a subtle architectural blueprint of an ancient library. The color palette consists of cream, charcoal, and a signature academic green. Elegant serif typography. High-end minimal photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_pviYxnV78-z6mz0uzDu_7s4NifMRFDUwf3pK4yWWtT2flBfhloDa1RGR_nVAK5U402a6VWgioICpFV1aZ_DhNNtGf0SUNNfpBXQ20fcWBoqGbOBPvAaBzmNvIG3kUoJQWSzF0IzySvsOnMC069iGpW0k_wJ1VulQk6jrwmk-hFcknOY6oHn_GE0KEMdI9OoRgG8MZVPisyVrcIBJOmtAy_Egv1s5XgptJ32ABB-A7-lIbFPW9L4lxlsrCYO7a5oDGGJiPdPiM4VY"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<span class="material-symbols-outlined text-white">open_in_new</span>
+</div>
+</div>
+<div class="aspect-[3/4] rounded bg-surface-container overflow-hidden relative group cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="A modern fiction book cover with abstract watercolor splashes in various shades of green and teal. Delicate gold leaf details integrated into the art. Sophisticated modern design for a premium book application gallery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9UJzfTrPCBjUQRQNPiYy-apFP9sVyvbO44r5benbJv2cMbhqJyXKygBeHpqkf9ZwzbJDFs-E1zUxQjWGdHPapixsTpuuApsqnA5qPBCFxM6Tn53Lgvs5TRMMSHsub40taC_fzbraACryeGrRrK2QoqA8_WeF19vvPJSTv26orMZh1UUdojvdpS1wGpH6aRYgrUsUkRo-Bd8rFygJz_40yI2azfRMhWouOCQFONiGCqp3o-6fL2-hJeff61t_OSIimutWIhnj0KthW"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<span class="material-symbols-outlined text-white">open_in_new</span>
+</div>
+</div>
+<div class="aspect-[3/4] rounded bg-surface-container overflow-hidden relative group cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="An economics book cover with a clean grid layout, featuring data visualization elements rendered in a stylish, artistic way. The dominant color is a deep academic green against a pure white background. Minimalist and professional visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQ-tnADcA2FXqH2FR3qZIss3JxnwX49m8ecf9s7WHzPHXmtO45AyYuDYx8BBkO3tDMOBJQiNwNk5h24xPZKNS8qXyL7LZKCtAZ9wWI4vRz9C4knkbxxuxAOsCR1suD23e4K-2xmlnuft00LzVjvQUgLRfebHebSjgPlQ6RxwmHF1YxXYcDU36jxeniysm65m3UHJc_qQA_8uodDv_CE0PWxK-vibqBUC9lxqFsyF_ef-_SOliNonhT6gIh2IT9I8fjzVs1RDAvYc2Q"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<span class="material-symbols-outlined text-white">open_in_new</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Genre Preference -->
+<div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">category</span>
+                            취향 설정
+                        </h3>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+<label class="flex items-center gap-3 p-4 rounded-lg border border-outline-variant cursor-pointer hover:bg-secondary-container transition-all">
+<input checked="" class="w-5 h-5 text-primary border-outline rounded focus:ring-primary" type="checkbox"/>
+<span class="text-label-md font-medium">소설/문학</span>
+</label>
+<label class="flex items-center gap-3 p-4 rounded-lg border border-outline-variant cursor-pointer hover:bg-secondary-container transition-all">
+<input checked="" class="w-5 h-5 text-primary border-outline rounded focus:ring-primary" type="checkbox"/>
+<span class="text-label-md font-medium">판타지/SF</span>
+</label>
+<label class="flex items-center gap-3 p-4 rounded-lg border border-outline-variant cursor-pointer hover:bg-secondary-container transition-all">
+<input class="w-5 h-5 text-primary border-outline rounded focus:ring-primary" type="checkbox"/>
+<span class="text-label-md font-medium">로맨스</span>
+</label>
+<label class="flex items-center gap-3 p-4 rounded-lg border border-outline-variant cursor-pointer hover:bg-secondary-container transition-all">
+<input class="w-5 h-5 text-primary border-outline rounded focus:ring-primary" type="checkbox"/>
+<span class="text-label-md font-medium">추리/스릴러</span>
+</label>
+<label class="flex items-center gap-3 p-4 rounded-lg border border-outline-variant cursor-pointer hover:bg-secondary-container transition-all">
+<input checked="" class="w-5 h-5 text-primary border-outline rounded focus:ring-primary" type="checkbox"/>
+<span class="text-label-md font-medium">에세이</span>
+</label>
+<label class="flex items-center gap-3 p-4 rounded-lg border border-outline-variant cursor-pointer hover:bg-secondary-container transition-all">
+<input class="w-5 h-5 text-primary border-outline rounded focus:ring-primary" type="checkbox"/>
+<span class="text-label-md font-medium">자기계발</span>
+</label>
+</div>
+<div class="mt-6 flex justify-end">
+<button class="bg-primary text-on-primary px-6 py-2 rounded font-bold text-label-md hover:opacity-90 active:scale-95 transition-all">취향 저장</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Mobile Bottom NavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface border-t border-outline-variant z-50 flex justify-around items-center h-16 px-4">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="home.html">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px]">홈</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="search.html">
+<span class="material-symbols-outlined">search</span>
+<span class="text-[10px]">탐색</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary font-bold" href="mypage.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-[10px] font-bold">마이페이지</span>
+</a>
+</nav>
+<!-- SideNavBar (Mobile Overlay Logic or Desktop Fixed Side Component) -->
+<!-- Not visible in standard desktop layout but required by JSON for top-level -->
+<!-- Implementation as a subtle side float for quick access -->
+<aside class="hidden xl:flex flex-col p-6 gap-gutter h-full w-64 fixed left-0 top-16 border-r border-outline-variant bg-surface-container-low transition-all">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-bold">지우</div>
+<div>
+<p class="text-label-md font-bold text-primary">안녕하세요!</p>
+<p class="text-[12px] text-on-surface-variant">오늘도 즐거운 독서 되세요</p>
+</div>
+</div>
+<nav class="space-y-2">
+<a class="flex items-center gap-3 p-3 rounded-lg text-primary font-bold hover:bg-secondary-container transition-all translate-x-1" href="mypage.html">
+<span class="material-symbols-outlined">library_books</span>
+<span class="text-label-md">내 서재</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-secondary-container transition-all" href="home.html">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="text-label-md">추천 도서</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-secondary-container transition-all" href="search.html">
+<span class="material-symbols-outlined">new_releases</span>
+<span class="text-label-md">신간 안내</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant space-y-2">
+<a class="block text-center w-full bg-primary text-white py-3 rounded font-bold text-label-md mb-4 hover:shadow-lg transition-shadow" href="search.html">책 둘러보기</a>
+<a class="flex items-center gap-3 p-2 rounded-lg text-on-surface-variant hover:bg-secondary-container text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+                설정
+            </a>
+<a class="flex items-center gap-3 p-2 rounded-lg text-on-surface-variant hover:bg-secondary-container text-label-md" href="login.html">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+                로그아웃
+            </a>
+</div>
+</aside>
+<footer class="mt-20 border-t border-outline-variant py-12 bg-surface-container-low">
+<div class="max-w-max-width mx-auto px-margin-desktop flex flex-col md:flex-row justify-between gap-8">
+<div>
+<h4 class="font-headline-md text-primary mb-4">BookStep</h4>
+<p class="text-on-surface-variant max-w-sm text-label-md">문학과 도서를 좋아하는 청소년을 위한 모바일 도서 추천·대출 서비스. 다음에 읽을 책, 한 걸음 가까이.</p>
+</div>
+<div class="grid grid-cols-2 gap-12">
+<div class="space-y-3">
+<h5 class="font-bold text-on-surface text-label-md uppercase tracking-wider">둘러보기</h5>
+<ul class="text-on-surface-variant text-label-md space-y-2">
+<li><a class="hover:text-primary transition-colors" href="search.html">도서 탐색</a></li>
+<li><a class="hover:text-primary transition-colors" href="mypage.html">나의 북마크</a></li>
+<li><a class="hover:text-primary transition-colors" href="mypage.html">독서 기록</a></li>
+</ul>
+</div>
+<div class="space-y-3">
+<h5 class="font-bold text-on-surface text-label-md uppercase tracking-wider">법적 고지</h5>
+<ul class="text-on-surface-variant text-label-md space-y-2">
+<li><a class="hover:text-primary transition-colors" href="#">이용 약관</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">개인정보 처리방침</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="max-w-max-width mx-auto px-margin-desktop mt-12 pt-8 border-t border-outline-variant text-center">
+<p class="text-on-surface-variant text-[12px]">© 2024 BookStep. All rights reserved.</p>
+</div>
+</footer>
+<script>
+        // Simple interactivity for genre toggles
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', (e) => {
+                const label = e.target.closest('label');
+                if (e.target.checked) {
+                    label.classList.add('bg-secondary-container');
+                    label.classList.add('border-primary');
+                } else {
+                    label.classList.remove('bg-secondary-container');
+                    label.classList.remove('border-primary');
+                }
+            });
+        });
+
+        // Initialize checked states visually
+        document.querySelectorAll('input[type="checkbox"]:checked').forEach(checkbox => {
+            const label = checkbox.closest('label');
+            label.classList.add('bg-secondary-container');
+            label.classList.add('border-primary');
+        });
+    </script>
+</body></html>

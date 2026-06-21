@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>도서 상세 및 대출 | BookStep</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@300;400;500;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f5f3f3",
+                        "primary": "#0d631b",
+                        "secondary-fixed-dim": "#c6c7c3",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#1a1c1a",
+                        "on-tertiary-container": "#c8ffbf",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#91d78a",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#002203",
+                        "secondary": "#5d5f5c",
+                        "surface-container-high": "#eae8e7",
+                        "on-secondary-fixed-variant": "#454745",
+                        "on-tertiary-fixed-variant": "#0c5216",
+                        "primary-fixed-dim": "#88d982",
+                        "inverse-on-surface": "#f2f0f0",
+                        "on-primary-fixed-variant": "#005312",
+                        "on-surface": "#1b1c1c",
+                        "surface-tint": "#1b6d24",
+                        "inverse-primary": "#88d982",
+                        "primary-fixed": "#a3f69c",
+                        "on-primary-container": "#cbffc2",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#acf4a4",
+                        "on-primary-fixed": "#002204",
+                        "on-background": "#1b1c1c",
+                        "secondary-container": "#e2e3df",
+                        "surface": "#fbf9f8",
+                        "inverse-surface": "#303030",
+                        "secondary-fixed": "#e2e3df",
+                        "on-surface-variant": "#40493d",
+                        "surface-container": "#f0eded",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#1f6223",
+                        "primary-container": "#2e7d32",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e4e2e1",
+                        "surface-bright": "#fbf9f8",
+                        "tertiary-container": "#3a7b39",
+                        "surface-container-highest": "#e4e2e1",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#636562",
+                        "outline-variant": "#bfcaba",
+                        "outline": "#707a6c",
+                        "background": "#fbf9f8",
+                        "surface-dim": "#dcd9d9",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "unit": "4px",
+                        "max-width": "1280px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Noto Sans KR"],
+                        "headline-md": ["\"Source Serif 4\""],
+                        "headline-lg-mobile": ["\"Source Serif 4\""],
+                        "headline-lg": ["\"Source Serif 4\""],
+                        "body-lg": ["Noto Sans KR"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-lg": ["40px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "32px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #fbf9f8;
+            color: #1b1c1c;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .book-card-hover:hover {
+            transform: translateY(-4px);
+            transition: all 0.3s ease;
+        }
+        .scholarly-border {
+            border-left: 4px solid #2e7d32;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky bg-surface border-b border-outline-variant z-50">
+<div class="flex justify-between items-center h-16 px-margin-desktop max-w-max-width mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary">BookStep</div>
+<nav class="hidden md:flex gap-8">
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors" href="home.html">홈</a>
+<a class="text-primary border-b-2 border-primary font-bold pb-1 hover:text-primary transition-colors" href="search.html">탐색</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors" href="mypage.html">마이페이지</a>
+</nav>
+<div class="flex items-center gap-4">
+<a class="p-2 rounded-full hover:bg-secondary-container transition-all" href="login.html" title="로그인 / 회원가입">
+<span class="material-symbols-outlined text-on-surface-variant">account_circle</span>
+</a>
+</div>
+</div>
+</header>
+<main class="max-w-max-width mx-auto px-margin-desktop py-12">
+<!-- Breadcrumb & Back -->
+<div class="flex items-center gap-2 mb-8 text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+<a class="hover:text-primary" href="search.html">도서 탐색</a>
+<span>/</span>
+<span class="text-primary font-bold">도서 상세</span>
+</div>
+<!-- Hero Section: Book Detail -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start mb-16">
+<!-- Left: Large Book Cover -->
+<div class="md:col-span-4 flex justify-center">
+<div class="relative w-full aspect-[3/4] max-w-[360px] bg-white border border-outline-variant p-1 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="'아몬드' 도서 표지. 짙은 녹색 바탕에 아몬드 한 알을 미니멀하게 그린 청소년 성장 소설 표지로, 부드러운 조명과 따뜻하고 감성적인 분위기를 담고 있다." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClm9T6oQMqcPanavLHNKlLPKCRvzCdy7oVbBqBZ7UhOhxcm0r7ujRXyq4WAE4IMlT8oQYNosjZKvSbG7huyMopHyVwYHMxkIAMR3UstydV-YEHw8PyQofglR1-dvNUf2VYyi-LV7yS6Vs_DMizuEqXWLJctSu687Dh8HsBcDsFqiGCz0yZ4UUxiLfdVpEd3q5MougyGPcr-cFmDPBgAaAmVhmsen3wDAIf_niTjG-xdTb3R6SuXvIARvsmY_USIfoXxGSgDDfUgYMW"/>
+</div>
+</div>
+<!-- Right: Book Info & Actions -->
+<div class="md:col-span-8 flex flex-col h-full">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="inline-block px-3 py-1 bg-[#e8f5e9] text-[#1b5e20] text-label-md font-medium rounded-lg mb-4">대출 가능</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface leading-tight mb-2">아몬드</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">손원평 저 · 창비 · 2017</p>
+</div>
+</div>
+<!-- Metadata Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 py-6 border-y border-outline-variant mb-8">
+<div>
+<p class="text-label-md text-on-surface-variant">ISBN</p>
+<p class="font-medium">979-11-364-1183-5</p>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant">페이지</p>
+<p class="font-medium">263쪽</p>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant">카테고리</p>
+<p class="font-medium">소설/성장</p>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant">대출 횟수</p>
+<p class="font-medium">1,248회</p>
+</div>
+</div>
+<!-- Synopsis Section -->
+<div class="mb-10">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">줄거리</h2>
+<div class="scholarly-border pl-6 text-on-surface-variant leading-relaxed">
+<p class="mb-4">
+                            감정을 거의 느끼지 못하는 소년 '윤재'. 머릿속 편도체(아몬드)가 작아 기쁨도 두려움도 잘 느끼지 못하는 윤재는 할머니와 엄마의 사랑 속에서 자라지만, 어느 날 끔찍한 사건으로 홀로 남겨집니다.
+                        </p>
+<p>
+                            그런 윤재 앞에 상처투성이 소년 '곤이'가 나타나고, 두 사람은 서로를 통해 조금씩 변해갑니다. 감정이란 무엇인지, 사람은 어떻게 서로에게 가닿는지 담담하게 그려낸, 청소년이 가장 사랑한 성장 소설입니다.
+                        </p>
+</div>
+</div>
+<!-- CTA Buttons -->
+<div class="flex flex-wrap gap-4 mt-auto">
+<button class="flex-1 min-w-[180px] bg-primary text-on-primary h-14 flex items-center justify-center gap-2 rounded hover:opacity-90 transition-opacity font-bold" id="loan-btn">
+<span class="material-symbols-outlined">auto_stories</span>
+                        지금 대여하기
+                    </button>
+<button class="flex-1 min-w-[140px] border border-primary text-primary h-14 flex items-center justify-center gap-2 rounded hover:bg-secondary-container transition-all font-bold" id="reserve-btn">
+<span class="material-symbols-outlined">event_available</span>
+                        예약 신청
+                    </button>
+<button class="w-14 min-w-[56px] border border-outline-variant text-on-surface-variant h-14 flex items-center justify-center rounded hover:bg-secondary-container transition-all" title="북마크 추가">
+<span class="material-symbols-outlined">bookmark</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Asymmetric Layout: Extra Info & Reviews -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-20">
+<div class="md:col-span-2">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6">대출 안내</h3>
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-6 space-y-4 text-on-surface-variant">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<p>현재 <span class="font-bold text-primary">대출 가능</span>한 상태예요. 바로 대여하거나, 다음 차례를 위해 예약을 신청할 수 있어요.</p>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">bookmark</span>
+<p>지금 읽기 어렵다면 <span class="font-bold">북마크</span>에 담아두고 마이페이지에서 모아 볼 수 있어요.</p>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">info</span>
+<p>대출·예약 신청은 LocalStorage에 간이 저장되며, 실제 결제나 인증은 진행되지 않습니다. (MVP)</p>
+</div>
+</div>
+</div>
+<div class="md:col-span-1">
+<div class="bg-surface-container-high p-8 rounded border border-outline-variant sticky top-24">
+<h4 class="font-bold mb-4 text-on-surface">도서 위치 정보</h4>
+<div class="flex items-start gap-3 mb-6">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<div>
+<p class="font-medium text-on-surface">중앙도서관 3층</p>
+<p class="text-label-md text-on-surface-variant">인문과학실 900번대 서가</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<div>
+<p class="font-medium text-on-surface">대출 기간</p>
+<p class="text-label-md text-on-surface-variant">최대 14일 (1회 연장 가능)</p>
+</div>
+</div>
+<hr class="my-6 border-outline"/>
+<button class="w-full text-center text-primary font-bold hover:underline">상세 위치 지도 보기</button>
+</div>
+</div>
+</div>
+<!-- Similar Books: Horizontal Scroller / Grid -->
+<section class="border-t border-outline-variant pt-16">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">비슷한 도서</h2>
+<p class="text-on-surface-variant">이 책과 함께 많이 읽은 도서들입니다.</p>
+</div>
+<button class="text-primary font-bold flex items-center gap-1 hover:underline">
+                    전체보기 <span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
+<!-- Similar Book 1 -->
+<div class="book-card-hover group">
+<div class="aspect-[3/4] bg-white border border-outline-variant mb-3 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A book cover titled '문명의 흐름' with an elegant golden compass illustration on a navy blue background. Minimalist Swiss design style with clean typography. Soft professional lighting, scholarly vibe, part of a library collection." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDim3uhYhdYsrdLFCWyjZTUIiW5T1vuo5ZxQym3JTYccyaPIDTwD9M_mKgka76rbmRQyyMLNXAts5XgyOvLaGUIwoRl6UY7wwhpRyEbyK_JDoB2Gc8lDTtaKxZ5ijrsOCz-s3AGAVUliAarnQ_pMoXjlY8_qV06P6lCXcI8vatsVInnh2tsu8Rq2crf0gXpJm3s0_KoP-2lkaSgsAEQzH30hzHZnXC8dN9g4mTWj33tZ_dzkneGXF52nf63Ns2yzvczGPGSQmqq7V_G"/>
+</div>
+<h4 class="font-bold text-on-surface line-clamp-1">페인트</h4>
+<p class="text-label-md text-on-surface-variant">이희영</p>
+</div>
+<!-- Similar Book 2 -->
+<div class="book-card-hover group">
+<div class="aspect-[3/4] bg-white border border-outline-variant mb-3 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A minimalist book cover titled '철학의 위안' featuring a single white marble statue bust against a muted grey background. High-end editorial photography style. Clean, centered Serif typography in dark green. Intellectual and calm atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb_Idbcb9OxOKnUAeNeCWXTpOWmLfaV1ifx4bX2Z103r-x963Jay2FVhcZdlIyUHb3bNKampzn56hZzK8yduAS3FJO9rqYXV-P3ttyN-QVSGV3-pebqum2yInRD-80McWZ9K187pzHc6NlsNw0xJASmFljARABSluVCObNy0Yje6vx66JiDTf8WNYObuvZnK1tfHmQL5uojjft3c-uYUi66jOnL0xATS3YDNwgTi7-jAolzQaSD_1YB-4m1e7hd4fiKYhycCE8hRxV"/>
+</div>
+<h4 class="font-bold text-on-surface line-clamp-1">유원</h4>
+<p class="text-label-md text-on-surface-variant">백온유</p>
+</div>
+<!-- Similar Book 3 -->
+<div class="book-card-hover group">
+<div class="aspect-[3/4] bg-white border border-outline-variant mb-3 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A book cover titled '기술과 사회' showing a stylized abstract network pattern in forest green and white. Modern academic journal aesthetic. Sharp lines, clear grid structure, professional matte finish. High contrast and minimalist." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9gv49AVqAUxUPneo_GxlUlaFqnSEwIhgCVzAAhVsgZmtTTQgl3aMLbb67aSBfcVGSckxVa-CG2aXVt2t5gMLVnxYEw_JSihxBIeunMWKovy-Bl8oj4dgahwxNvVA67ga_Ys5Wqhdg9CDfI3sm5vHvI5a_Y-jg4W-btLBhetP9WUW-zayVBxgsc4shHqRmq1gtLEFLm6Tto3y-HjAdWFvHog4gZnE3rns2OL3eHRr4xgs1T9J7GSYs1Xt9J-Cetn2FjVZ2JDyLexdC"/>
+</div>
+<h4 class="font-bold text-on-surface line-clamp-1">위저드 베이커리</h4>
+<p class="text-label-md text-on-surface-variant">구병모</p>
+</div>
+<!-- Similar Book 4 -->
+<div class="book-card-hover group">
+<div class="aspect-[3/4] bg-white border border-outline-variant mb-3 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A book cover titled '미래를 읽는 법' with a minimal geometric eye icon. The color palette is earthy tones, sage green and terracotta. Sophisticated typography, academic elegance, serene and focused mood. Professional photography of a book." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs9EflPJZPA1TZ3chDpDDNpLSiwCYefESd_atNwEimELnLFebJRZib8NTb041I7WWkNVkBDVpI1k69Xpv-_vSO_DchYrKpSoA_qutR5kINlMCP8zeXryVYlLdBijN4DdB6bm-lqo1NFrs_yDYDRjJ5P3cnI2AkUID64S2BkjWSvnpvAhpL9SY4VgZpVik2wW1vCzRtrAt62t4clmMoXhhgr2HlYvg867mZ4x6LogcQjAVKZHtsAPiuk3p3VPeeNmJAlejC-OpOLnFx"/>
+</div>
+<h4 class="font-bold text-on-surface line-clamp-1">체리새우: 비밀글입니다</h4>
+<p class="text-label-md text-on-surface-variant">황영미</p>
+</div>
+<!-- Similar Book 5 -->
+<div class="book-card-hover group">
+<div class="aspect-[3/4] bg-white border border-outline-variant mb-3 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A clean academic book cover titled '역사의 변곡점' featuring an abstract line graph that looks like mountain peaks in soft green ink. White linen background texture. Classic scholarly design, focused on clarity and intellectual depth. Professional studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx414Mjb5tlGngSrdLVUVZv0iFtGPO5HM2XkcXYHK7T1kJycJgl5Bu_x8TJ3lTR_-ujTSCVliGiuz3dFvUC8EjyPe6dp5A3m4H9Kouf4xEBfxENl3nJ8TLRhVJ6cZW10MsZ79o2UxghYqxXMCC25R0ZdsUPxJG95rTBRPWd6Yj3QzRQ1wgvHMudUoxq0RJ2adF7tG97mjte9czRwun-ipNSqIQC7wO2M9dTV3oUrCNqYd5J-D3YnBe4a7YaW57y0Sqpz-2Sx1A7hQM"/>
+</div>
+<h4 class="font-bold text-on-surface line-clamp-1">완득이</h4>
+<p class="text-label-md text-on-surface-variant">김려령</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Area -->
+<footer class="bg-surface-container-high border-t border-outline-variant mt-20 py-12">
+<div class="max-w-max-width mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="md:col-span-2">
+<div class="font-headline-md text-headline-md font-bold text-primary mb-4">BookStep</div>
+<p class="text-on-surface-variant max-w-sm">문학과 도서를 좋아하는 청소년을 위한 모바일 도서 추천·대출 서비스. 다음에 읽을 책, 한 걸음 가까이.</p>
+</div>
+<div>
+<h5 class="font-bold mb-4">둘러보기</h5>
+<ul class="space-y-2 text-on-surface-variant text-label-md">
+<li><a class="hover:text-primary transition-colors" href="search.html">도서 검색</a></li>
+<li><a class="hover:text-primary transition-colors" href="mypage.html">나의 서재</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold mb-4">법적 고지</h5>
+<ul class="space-y-2 text-on-surface-variant text-label-md">
+<li><a class="hover:text-primary transition-colors" href="#">이용약관</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">개인정보처리방침</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-max-width mx-auto px-margin-desktop mt-12 pt-8 border-t border-outline text-center text-label-md text-on-surface-variant">
+            © 2024 BookStep. All rights reserved.
+        </div>
+</footer>
+<!-- Mobile Bottom NavBar (Hidden on Desktop) -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 bg-surface border-t border-outline-variant flex justify-around items-center h-16 z-50">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="home.html">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px]">홈</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary font-bold" href="search.html">
+<span class="material-symbols-outlined">search</span>
+<span class="text-[10px]">탐색</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="mypage.html">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px]">마이페이지</span>
+</a>
+</div>
+<script>
+        // 대출 / 예약 신청 완료 피드백 (LocalStorage 간이 처리)
+        function handleAction(btn, doneLabel, storageKey) {
+            if (!btn) return;
+            const originalContent = btn.innerHTML;
+            btn.addEventListener('click', function() {
+                btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> 처리 중...';
+                btn.classList.add('opacity-80');
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    // 간이 저장
+                    const list = JSON.parse(localStorage.getItem(storageKey) || '[]');
+                    list.push({ title: '아몬드', at: new Date().toISOString() });
+                    localStorage.setItem(storageKey, JSON.stringify(list));
+
+                    btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> ' + doneLabel;
+                    btn.classList.remove('bg-primary');
+                    btn.classList.add('bg-tertiary-container', 'text-on-tertiary');
+
+                    setTimeout(() => {
+                        btn.innerHTML = originalContent;
+                        btn.classList.remove('bg-tertiary-container', 'text-on-tertiary', 'opacity-80');
+                        if (btn.id === 'loan-btn') btn.classList.add('bg-primary');
+                        btn.disabled = false;
+                    }, 3000);
+                }, 1200);
+            });
+        }
+        handleAction(document.getElementById('loan-btn'), '대출 신청 완료', 'bookstep_loans');
+        handleAction(document.getElementById('reserve-btn'), '예약 신청 완료', 'bookstep_reservations');
+
+        // Hover effect enhancement for book cards
+        document.querySelectorAll('.book-card-hover').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.cursor = 'pointer';
+            });
+        });
+    </script>
+</body></html>
